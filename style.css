@@ -1,0 +1,1250 @@
+/* --- БАЗОВЫЕ СТИЛИ --- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fff8fc;
+  color: #493653;
+  font-family: Arial, sans-serif;
+}
+
+/* --- ШАПКА И ГЛАВНАЯ --- */
+.header {
+  min-height: 75px;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #f1e2f1;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: bold;
+  color: #70449a;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #e99abd;
+}
+
+.menu {
+  display: flex;
+  gap: 22px;
+}
+
+.menu a {
+  color: #785d83;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.login, .main-button {
+  background: #9670bd;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* ГЛАВНЫЙ ЭКРАН СО СПУТНИКОМ */
+.hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(35, 18, 55, 0.85),
+      rgba(35, 18, 55, 0.2)
+    ),
+    url("https://www.roscosmos.ru/media/img/foto/2018/wallpapers/0006.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 600px;
+  border-radius: 0 0 35px 35px;
+  display: flex;
+  align-items: center;
+  padding: 40px 8%;
+}
+
+.tag, .section-label {
+  color: #a16ab9;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 78px);
+  line-height: 1.05;
+  margin: 28px 0;
+  color: #ffffff;
+}
+
+.hero h1 span {
+  color: #ffffff;
+}
+
+.hero p {
+  max-width: 520px;
+  color: #e0d0ec;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.main-button {
+  margin-top: 20px;
+  padding: 16px 25px;
+  background: #a477c7;
+}
+
+.main-button:hover, .login:hover {
+  background: #8056a5;
+}
+
+.hero-note {
+  margin-top: 55px;
+  color: #a17da9;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.directions, .path {
+  padding: 65px 6%;
+}
+
+h2 {
+  font-size: 30px;
+  margin: 16px 0 30px;
+  color: #60476e;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.card {
+  padding: 24px 18px;
+  background: #ffffff;
+  border: 1px solid #efdef0;
+  border-radius: 16px;
+  transition: 0.3s;
+  box-shadow: 0 5px 18px #b58ad91a;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #c9a7df;
+}
+
+.card-icon {
+  color: #bd86c9;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.card h3 {
+  margin-top: 25px;
+  color: #654b76;
+}
+
+.card p {
+  color: #927d98;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.path {
+  background: #f5eafa;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.steps div {
+  padding: 22px 12px;
+  background: #ffffff;
+  border: 1px solid #e8d5ef;
+  border-radius: 12px;
+  color: #a16fc2;
+}
+
+.steps b {
+  display: block;
+  color: #654b76;
+  margin-top: 12px;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #987ca1;
+  font-size: 11px;
+  letter-spacing: 2px;
+  background: #fff8fc;
+}
+
+/* --- МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ --- */
+.register-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(73, 54, 83, 0.6);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.register-box {
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 420px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.close-register {
+  position: absolute;
+  top: 15px; right: 15px;
+  background: none; border: none;
+  font-size: 28px; color: #a16ab9;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.register-box h2 { margin-top: 0; color: #533c64; }
+.register-box p { color: #806b88; font-size: 14px; margin-bottom: 20px; }
+
+.register-box input, 
+.register-box select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #efdef0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background: #fff8fc;
+  color: #493653;
+  outline: none;
+}
+
+.register-box input:focus, 
+.register-box select:focus {
+  border-color: #9670bd;
+}
+
+.register-box button[type="submit"] {
+  width: 100%;
+  background: #9670bd;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.register-box button[type="submit"]:hover { background: #8056a5; }
+
+/* --- ВНУТРЕННИЕ СТРАНИЦЫ РАЗДЕЛОВ --- */
+#sectionPage {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  overflow-y: auto;
+  background: #fff7fc;
+}
+
+.section-page-header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #f0e2f2;
+}
+
+.section-page-header button {
+  padding: 12px 20px;
+  border-radius: 25px;
+  background: #f0e1f7;
+  color: #704b91;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.section-page-header button:hover {
+  background: #e1d0eb;
+}
+
+.section-page-content {
+  max-width: 950px;
+  margin: auto;
+  padding: 55px 25px;
+}
+
+.section-page-content h1 {
+  color: #604579;
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.section-intro {
+  color: #887494;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.information-list {
+  display: grid;
+  gap: 14px;
+}
+
+.information-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 22px;
+  border: 1px solid #efdef2;
+  border-radius: 17px;
+  transition: 0.3s;
+}
+
+.information-item:hover {
+  border-color: #c9a7df;
+  transform: translateX(5px);
+}
+
+.information-item span {
+  color: #bd8ed2;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.information-item p {
+  color: #654d78;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.section-note {
+  margin-top: 35px;
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #ffe5f2, #e9dcff);
+}
+
+.section-note h3 {
+  color: #604579;
+  margin: 0 0 12px 0;
+}
+
+.section-note p {
+  color: #806b91;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .section-page-header { padding: 18px; gap: 10px; }
+  .section-page-content { padding: 35px 18px; }
+  .section-page-content h1 { font-size: 28px; }
+  .information-item { padding: 15px; gap: 15px; }
+}
+
+/* --- КОСМИЧЕСКАЯ ГАЛЕРЕЯ --- */
+.gallery {
+  padding: 65px 6%;
+  background: #ffffff;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(181, 138, 217, 0.15);
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+.gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(73, 54, 83, 0.9), transparent);
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-caption {
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 500px) { .gallery-grid { grid-template-columns: 1fr; } }
+
+/* --- ИНФОРМАЦИОННЫЕ РАЗДЕЛЫ --- */
+.industry-section, .enterprises-section, .professions-section { padding: 80px 7%; }
+.industry-section { background: #fff7fc; }
+.enterprises-section { background: #f5edfb; }
+.professions-section { background: #fff7fc; }
+
+.industry-section h2, .enterprises-section h2, .professions-section h2 {
+  color: #604579;
+  font-size: 32px;
+  margin: 15px 0 25px;
+}
+
+.industry-intro {
+  max-width: 800px;
+  color: #887494;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.industry-facts, .enterprise-list, .profession-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.industry-card, .enterprise-card, .profession-card {
+  background: white;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid #efdef2;
+  box-shadow: 0 8px 25px #9874b010;
+  transition: 0.3s;
+}
+
+.industry-card:hover, .enterprise-card:hover, .profession-card:hover {
+  transform: translateY(-5px);
+  border-color: #c9a7df;
+}
+
+.industry-card > span { color: #bd8ed2; font-weight: bold; font-size: 18px; }
+
+.industry-card h3, .enterprise-card h3, .profession-card h3 {
+  color: #674980;
+  margin: 15px 0;
+}
+
+.industry-card p, .enterprise-card p, .profession-card p {
+  color: #897b91;
+  line-height: 1.7;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.industry-card a, .enterprise-card a {
+  display: inline-block;
+  margin-top: 18px;
+  color: #9568b5;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.industry-card a:hover, .enterprise-card a:hover { text-decoration: underline; }
+.profession-card > div { font-size: 30px; }
+
+@media (max-width: 600px) {
+  .industry-facts, .enterprise-list, .profession-grid { grid-template-columns: 1fr; }
+  .industry-section h2, .enterprises-section h2, .professions-section h2 { font-size: 26px; }
+}
+
+/* --- ОБРАЗОВАТЕЛЬНАЯ ТРАЕКТОРИЯ (ROADMAP) --- */
+.roadmap-section {
+  padding: 85px 7%;
+  background: linear-gradient(135deg, #fff5fb, #f1eaff);
+}
+
+.roadmap-section h2 { color: #604579; font-size: 34px; margin: 15px 0; }
+.roadmap-intro { color: #897b91; line-height: 1.8; max-width: 700px; margin-bottom: 35px; }
+
+.roadmap-line {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.roadmap-step {
+  text-align: left;
+  padding: 22px 15px;
+  border: 1px solid #eadcf2;
+  border-radius: 18px;
+  background: white;
+  color: #674980;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.roadmap-step:hover { border-color: #bd91d3; transform: translateY(-3px); }
+.roadmap-step span { display: block; color: #bd8ed2; font-size: 24px; font-weight: bold; margin-bottom: 15px; }
+.roadmap-step b, .roadmap-step small { display: block; }
+.roadmap-step small { margin-top: 8px; color: #9682a1; line-height: 1.5; }
+
+.roadmap-step.active {
+  background: linear-gradient(135deg, #f9dff0, #e8dcff);
+  border: 2px solid #bd91d3;
+  box-shadow: 0 5px 15px rgba(189, 145, 211, 0.2);
+}
+
+.roadmap-detail {
+  padding: 35px;
+  background: white;
+  border: 1px solid #efdef2;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px #9874b015;
+  transition: 0.3s;
+}
+
+.roadmap-detail h3 { color: #604579; font-size: 25px; margin: 15px 0; }
+.roadmap-detail p { color: #897b91; line-height: 1.8; }
+.roadmap-detail ul { padding-left: 22px; margin: 20px 0; color: #705b80; line-height: 2; }
+.roadmap-detail strong { display: block; color: #9568b5; line-height: 1.7; }
+
+@media (max-width: 650px) {
+  .roadmap-line { grid-template-columns: repeat(2, 1fr); }
+  .roadmap-section h2 { font-size: 27px; }
+  .roadmap-detail { padding: 23px; }
+}
+
+/* --- КОСМИЧЕСКИЕ УРОКИ --- */
+.lessons-section {
+  padding: 70px 7%;
+  background: linear-gradient(135deg, #fff4fa, #f3eaff);
+  border-radius: 30px;
+  margin: 45px 0;
+}
+
+.lessons-section .section-heading { text-align: center; max-width: 750px; margin: 0 auto 40px; }
+.lessons-section .section-label { color: #a16acb; font-weight: 700; letter-spacing: 2px; font-size: 12px; }
+.lessons-section h2 { color: #633b86; font-size: 34px; margin: 15px 0; }
+.lessons-section .section-heading p { color: #756681; line-height: 1.7; }
+
+.lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.lesson-card {
+  background: rgba(255,255,255,0.9);
+  padding: 28px;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(120, 75, 150, 0.09);
+  border: 1px solid #f0dff8;
+  transition: 0.3s;
+}
+
+.lesson-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(120, 75, 150, 0.16); }
+.lesson-icon { font-size: 38px; margin-bottom: 15px; }
+.lesson-card h3 { color: #70458f; font-size: 19px; }
+.lesson-card p { color: #756b80; line-height: 1.6; font-size: 14px; }
+
+.lesson-tag {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #f4e4ff;
+  color: #8755a9;
+  font-size: 12px;
+}
+
+.lesson-info { margin-top: 35px; padding: 30px; border-radius: 22px; background: linear-gradient(120deg, #e9d8ff, #ffe2f0); }
+.lesson-info h3 { color: #633b86; font-size: 23px; }
+.lesson-info p { color: #65566f; line-height: 1.7; }
+.lesson-info a { display: inline-block; margin-top: 12px; color: #713e9b; font-weight: 700; text-decoration: none; }
+
+/* --- СТИЛИ ДЛЯ ВСПЛЫВАЮЩЕГО ОКНА УРОКОВ --- */
+#lesson-details-window {
+  position: fixed;
+  inset: 0;
+  background: rgba(73, 54, 83, 0.6);
+  z-index: 5000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.lesson-popup {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 24px;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  animation: popupScale 0.3s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes popupScale { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+.lesson-close { position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 30px; color: #a16ab9; cursor: pointer; line-height: 1; }
+.lesson-popup h2 { color: #533c64; margin-top: 0; font-size: 26px; }
+.lesson-popup p { color: #65566f; line-height: 1.7; font-size: 15px; }
+.lesson-popup h3 { color: #70458f; margin: 25px 0 15px; font-size: 18px; }
+.lesson-popup ul { padding-left: 20px; color: #756b80; line-height: 1.9; }
+.lesson-popup .lesson-note { margin-top: 30px; padding: 15px; background: #f4e4ff; border-radius: 12px; color: #8755a9; font-weight: bold; font-size: 14px; }
+
+/* --- КОНКУРСЫ И ИНЖЕНЕРНЫЕ ПРОЕКТЫ --- */
+.projects-section {
+  padding: 75px 7%;
+  background: linear-gradient(135deg, #fff8fc, #f3eaff);
+  border-radius: 30px;
+  margin: 45px 0;
+}
+
+.projects-section .section-heading { text-align: center; max-width: 760px; margin: 0 auto 40px; }
+.projects-section .section-heading h2 { color: #633b86; font-size: 34px; margin: 15px 0; }
+.projects-section .section-heading p { color: #756681; line-height: 1.7; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+
+.project-card {
+  background: white;
+  padding: 28px;
+  border-radius: 23px;
+  border: 1px solid #efdff8;
+  box-shadow: 0 8px 25px rgba(120, 75, 150, 0.08);
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover { transform: translateY(-7px); box-shadow: 0 14px 30px rgba(120, 75, 150, 0.15); }
+.project-icon { font-size: 40px; margin-bottom: 15px; }
+
+.project-category {
+  display: inline-block;
+  background: #f3e5ff;
+  color: #8755a9;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+.project-card h3 { color: #70458f; margin: 17px 0 12px; font-size: 20px; }
+.project-card p { color: #756b80; line-height: 1.7; font-size: 14px; flex-grow: 1; }
+.project-card a { display: inline-block; margin-top: 15px; color: #8755a9; font-weight: 700; text-decoration: none; }
+.project-card a:hover { color: #c06eaa; }
+
+.project-ideas { margin-top: 40px; padding: 30px; border-radius: 23px; background: linear-gradient(120deg, #eadbff, #ffe4f1); }
+.project-ideas h3 { color: #633b86; font-size: 23px; margin-top: 0; margin-bottom: 22px; }
+
+.ideas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 13px; }
+.ideas-grid div { background: rgba(255,255,255,0.8); padding: 17px; border-radius: 15px; color: #70458f; font-weight: 600; font-size: 14px; transition: 0.3s; }
+.ideas-grid div:hover { background: #ffffff; transform: scale(1.03); }
+
+/* --- АДАПТИВНОСТЬ ГЛАВНОЙ СТРАНИЦЫ --- */
+@media (max-width: 700px) {
+  .header { flex-wrap: wrap; }
+  .menu { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding: 65px 7%; }
+  .register-box { padding: 25px 20px; }
+}
+
+@media (max-width: 380px) {
+  .cards { grid-template-columns: 1fr; }
+}
+
+/* =================================
+   КАТАЛОГ ВУЗОВ (НОВЫЙ БЛОК)
+================================= */
+
+.education-catalog {
+  padding: 80px 7%;
+  background: #f9f4fd;
+}
+
+.education-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 50px;
+}
+
+.education-label {
+  color: #9b78b3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.education-heading h2 {
+  color: #533c64;
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+.education-heading p {
+  color: #756484;
+  line-height: 1.6;
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.education-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(107, 76, 137, 0.08);
+  cursor: pointer;
+  transition: 0.3s;
+  border: 1px solid #f0e3fa;
+  display: flex;
+  flex-direction: column;
+}
+
+.education-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(107, 76, 137, 0.15);
+}
+
+.education-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.education-card-content {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.education-type {
+  font-size: 11px;
+  color: #a386b8;
+  font-weight: bold;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.education-card h3 {
+  color: #59436f;
+  font-size: 18px;
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+}
+
+.education-card p {
+  color: #756b80;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.education-open {
+  background: none;
+  border: none;
+  color: #a477c7;
+  font-weight: bold;
+  padding: 0;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+  text-align: left;
+}
+
+.education-open:hover {
+  color: #805da3;
+  text-decoration: underline;
+}
+
+/* Стили для страницы вуза (внутри каталога) */
+.university-detail {
+  display: none;
+  max-width: 1100px;
+  margin: 35px auto 0;
+}
+
+.university-page {
+  overflow: hidden;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 10px 35px rgba(107, 76, 140, 0.12);
+}
+
+.university-photo {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  display: block;
+}
+
+.university-page-content {
+  padding: 35px;
+}
+
+.university-back {
+  display: inline-block;
+  margin: 22px 25px;
+  padding: 11px 18px;
+  border: 1px solid #d9c2ed;
+  border-radius: 12px;
+  background: #faf5ff;
+  color: #76539b;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.university-back:hover {
+  background: #f0e3fc;
+}
+
+.university-city {
+  color: #a16ac1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.university-page h2 {
+  color: #563b76;
+  font-size: 29px;
+  line-height: 1.3;
+  margin: 14px 0 20px;
+}
+
+.university-description {
+  color: #716b7c;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.university-page h3 {
+  color: #624681;
+  font-size: 19px;
+  margin: 25px 0 15px;
+}
+
+.university-directions {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px;
+}
+
+.university-directions li {
+  background: #faf5ff;
+  border-left: 4px solid #bd91df;
+  border-radius: 8px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  color: #655474;
+  font-size: 14px;
+}
+
+.university-link {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #c99be8, #9571d5);
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.2s;
+}
+
+.university-link:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 700px) {
+  .education-catalog { padding: 40px 5%; }
+  .education-heading h2 { font-size: 24px; }
+  .education-grid { grid-template-columns: 1fr; }
+  .university-photo { height: 220px; }
+  .university-page-content { padding: 22px; }
+  .university-page h2 { font-size: 23px; }
+}
+
+/* =================================
+   ЛИЧНЫЙ КАБИНЕТ (DASHBOARD)
+================================= */
+#dashboard.university-dashboard {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  overflow-y: auto;
+  background: #f7f5fb !important;
+  color: #393047;
+  font-family: Arial, sans-serif;
+}
+
+#dashboard .uni-layout { display: flex; min-height: 100vh; background: #f7f5fb; }
+
+#dashboard .uni-sidebar {
+  width: 255px;
+  min-width: 255px;
+  padding: 28px 18px;
+  background: #ffffff;
+  border-right: 1px solid #eee8f5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#dashboard .uni-logo { color: #67458c; font-size: 19px; font-weight: 800; line-height: 1.4; margin-bottom: 25px; }
+#dashboard .uni-logo span { color: #c28bdc; font-size: 25px; }
+
+#dashboard .uni-user { background: #f5effb; border-radius: 17px; padding: 17px; display: flex; flex-direction: column; gap: 7px; overflow-wrap: anywhere; }
+#dashboard .uni-avatar { width: 43px; height: 43px; border-radius: 14px; background: #e8d8f6; display: grid; place-items: center; font-size: 23px; margin-bottom: 5px; }
+#dashboard .uni-user strong { color: #48365e; font-size: 14px; }
+#dashboard .uni-user small { color: #887b98; font-size: 12px; }
+
+#dashboard .uni-menu-title { color: #a397af; font-size: 10px; font-weight: bold; letter-spacing: 1px; margin: 20px 8px 8px; }
+
+#dashboard .uni-menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #70647f;
+  text-align: left;
+  padding: 13px 12px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#dashboard .uni-menu-item span { font-size: 17px; }
+#dashboard .uni-menu-item:hover, #dashboard .uni-menu-item.active { background: #eee5f8; color: #704b98; }
+
+#dashboard .uni-sidebar-bottom { margin-top: auto; }
+#dashboard .uni-exit { width: 100%; padding: 13px; border: 1px solid #eee5f5; background: #fff; color: #806b91; border-radius: 12px; cursor: pointer; }
+
+#dashboard .uni-main { flex: 1; min-width: 0; padding: 28px 35px; overflow-y: auto; }
+
+#dashboard .uni-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 27px; }
+#dashboard .uni-topbar small { color: #a194b0; font-size: 10px; letter-spacing: 1px; }
+#dashboard .uni-topbar p { margin: 7px 0 0; color: #776b84; font-size: 13px; }
+#dashboard .uni-top-avatar { width: 45px; height: 45px; background: #eadcf6; border-radius: 50%; display: grid; place-items: center; font-size: 23px; }
+
+#dashboard .uni-welcome {
+  min-height: 220px;
+  padding: 35px;
+  border-radius: 23px;
+  background: linear-gradient(120deg, #eadcf7, #f8eaf5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 35px;
+  overflow: hidden;
+}
+
+#dashboard .uni-label { display: block; color: #9b78b3; font-size: 10px; font-weight: bold; letter-spacing: 1.3px; margin-bottom: 12px; }
+#dashboard .uni-welcome h1 { color: #51396e; font-size: clamp(25px, 4vw, 39px); line-height: 1.2; margin: 0 0 13px; }
+#dashboard .uni-welcome p { color: #756484; font-size: 14px; line-height: 1.6; max-width: 520px; }
+#dashboard .uni-welcome-icon { font-size: clamp(55px, 9vw, 100px); opacity: 0.8; }
+
+#dashboard .uni-section { margin: 35px 0; }
+#dashboard .uni-heading h2 { color: #49365f; font-size: 23px; margin: 0 0 20px; }
+
+#dashboard .uni-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+
+#dashboard .uni-card {
+  position: relative;
+  padding: 28px 25px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #eee8f4;
+  transition: 0.2s;
+}
+
+#dashboard .uni-card:hover { transform: translateY(-3px); box-shadow: 0 9px 22px rgba(90, 60, 120, 0.08); }
+#dashboard .uni-card-number { position: absolute; top: 20px; right: 20px; color: #c5b4d5; font-size: 12px; }
+#dashboard .uni-card h3 { color: #59436f; font-size: 18px; margin: 10px 0 9px; }
+#dashboard .uni-card p { color: #93889e; font-size: 13px; line-height: 1.5; min-height: 35px; }
+
+#dashboard .uni-card button,
+#dashboard .uni-add-achievement button {
+  background: #805da3;
+  color: #ffffff;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+#dashboard .uni-card button:hover,
+#dashboard .uni-add-achievement button:hover { background: #674586; }
+
+#dashboard .uni-trajectory {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 22px;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #eee8f4;
+}
+
+#dashboard .uni-stage { text-align: center; color: #665078; }
+#dashboard .uni-stage span { display: block; color: #b29bc5; font-size: 11px; margin-bottom: 10px; }
+#dashboard .uni-stage div { font-size: 28px; margin-bottom: 10px; }
+#dashboard .uni-stage strong { font-size: 12px; }
+#dashboard .uni-muted { color: #93889e; font-size: 12px; margin-top: 13px; }
+
+#dashboard .uni-portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+#dashboard .uni-portfolio-card {
+  background: #ffffff;
+  border: 1px solid #eee8f4;
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 0;
+}
+
+#dashboard .uni-portfolio-card h3 { color: #59436f; font-size: 15px; margin: 0 0 10px; }
+#dashboard .uni-portfolio-card p { color: #93889e; font-size: 13px; line-height: 1.6; margin: 0; overflow-wrap: anywhere; }
+
+#dashboard .uni-add-achievement {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #eee8f4;
+  border-radius: 18px;
+  min-width: 0;
+}
+
+#dashboard .uni-add-achievement h3 { color: #59436f; font-size: 18px; margin: 0 0 5px; }
+
+#dashboard .uni-add-achievement input,
+#dashboard .uni-add-achievement textarea,
+#dashboard .uni-add-achievement select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #e8dcef;
+  border-radius: 11px;
+  background: #fcf9ff;
+  color: #493653;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+#dashboard .uni-add-achievement textarea { min-height: 100px; resize: vertical; }
+#dashboard .uni-add-achievement input:focus,
+#dashboard .uni-add-achievement textarea:focus,
+#dashboard .uni-add-achievement select:focus { border-color: #a477c7; box-shadow: 0 0 0 3px rgba(164, 119, 199, 0.12); }
+
+#dashboard .uni-add-achievement button {
+  display: inline-block;
+  align-self: flex-start;
+  width: auto;
+  max-width: 100%;
+  padding: 13px 20px;
+  margin: 0;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #805da3, #e99a5b);
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#dashboard .uni-add-achievement button:hover { filter: brightness(0.95); }
+
+#dashboard .achievement-item {
+  margin-top: 12px;
+  padding: 17px;
+  border-radius: 12px;
+  background: #f7f0fb;
+  border-left: 4px solid #a477c7;
+  overflow-wrap: anywhere;
+}
+
+#dashboard .achievement-item strong { display: block; color: #67458c; margin-bottom: 7px; }
+#dashboard .achievement-item p { color: #756681; font-size: 13px; line-height: 1.6; margin: 0; }
+
+/* Темы для кабинета */
+#dashboard.theme-mentor .uni-welcome,
+#dashboard.theme-company .uni-welcome { background: linear-gradient(115deg, #e5d5f7 0%, #f5e5f7 55%, #ffe0c4 100%) !important; }
+
+#dashboard.theme-mentor .uni-avatar,
+#dashboard.theme-mentor .uni-top-avatar,
+#dashboard.theme-company .uni-avatar,
+#dashboard.theme-company .uni-top-avatar { background: linear-gradient(135deg, #d9c0f1, #ffd0a8) !important; color: #67458c !important; }
+
+#dashboard.theme-mentor .uni-menu-item:hover,
+#dashboard.theme-mentor .uni-menu-item.active,
+#dashboard.theme-company .uni-menu-item:hover,
+#dashboard.theme-company .uni-menu-item.active { background: linear-gradient(100deg, #eee1fa, #ffead9) !important; color: #704b98 !important; }
+
+#dashboard.theme-mentor .uni-card button,
+#dashboard.theme-company .uni-card button { background: linear-gradient(110deg, #805da3, #e99a5b); }
+
+/* Адаптивность кабинета */
+@media (max-width: 850px) {
+  #dashboard .uni-sidebar { width: 210px; min-width: 210px; padding: 20px 12px; }
+  #dashboard .uni-main { padding: 22px 18px; }
+  #dashboard .uni-portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  #dashboard .uni-layout { display: block; }
+  #dashboard .uni-sidebar { width: 100%; min-width: 0; padding: 18px; border-right: none; border-bottom: 1px solid #eee8f5; }
+  #dashboard .uni-sidebar-bottom { margin-top: 10px; }
+  #dashboard .uni-main { padding: 20px 15px; }
+  #dashboard .uni-grid, #dashboard .uni-portfolio-grid { grid-template-columns: 1fr; }
+  #dashboard .uni-trajectory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #dashboard .uni-welcome { padding: 24px; }
+  #dashboard .uni-add-achievement { padding: 18px; }
+}
+
+/* --- СТИЛИ ДЛЯ СТРАНИЦ РАЗДЕЛОВ (ВНУТРИ КАБИНЕТА) --- */
+.section-page-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 45px 30px;
+}
+
+.section-page-content h1 { color: #684b83; font-size: 34px; margin: 15px 0; }
+.section-page-content .section-intro { color: #81738c; font-size: 16px; line-height: 1.7; max-width: 750px; margin-bottom: 30px; }
+
+.details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 35px; margin-bottom: 35px; }
+.detail-card { background: white; padding: 25px; border-radius: 16px; border: 1px solid #efdef2; box-shadow: 0 5px 18px rgba(181, 138, 217, 0.1); transition: 0.3s; }
+.detail-card:hover { transform: translateY(-3px); border-color: #c9a7df; }
+.detail-card h3 { color: #70458f; font-size: 18px; margin-top: 0; margin-bottom: 10px; }
+.detail-card p { color: #756b80; line-height: 1.6; font-size: 14px; margin: 0; }
+
+@media (max-width: 700px) {
+  .details-grid { grid-template-columns: 1fr; }
+  .section-page-content { padding: 25px 16px; }
+  .section-page-content h1 { font-size: 27px; }
+  .information-item { padding: 17px; }
+}
+
+/* ФОНОВОЕ ИЗОБРАЖЕНИЕ — ВОЗМОЖНОСТИ ПЛАТФОРМЫ */
+
+.directions {
+  background:
+    linear-gradient(
+      rgba(255, 240, 250, 0.72),
+      rgba(240, 234, 250, 0.78)
+    ),
+    url("https://www.roscosmos.ru/media/gallery/big/36331/2667673910.jpg")
+    center center / cover no-repeat;
+  background-attachment: scroll;
+  border-radius: 30px;
+}
+
+/* ФОТОГРАФИЯ ВНУТРИ КАРТОЧКИ ЭТАПА */
+.roadmap-detail {
+  background-color: #fff;
+  background-image:
+    linear-gradient(
+      rgba(255, 250, 255, 0.84),
+      rgba(255, 250, 255, 0.88)
+    ),
+    var(--roadmap-image, none);
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  border: 1px solid #efdef2;
+  border-radius: 22px;
+  overflow: hidden;
+  transition: background-image 0.4s ease;
+}
+
+/* Текст поверх фотографии */
+.roadmap-detail h3,
+.roadmap-detail p,
+.roadmap-detail ul,
+.roadmap-detail strong,
+.roadmap-detail .section-label {
+  position: relative;
+  z-index: 1;
+}

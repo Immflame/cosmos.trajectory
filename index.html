@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Космос. Траектория</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">КОСМОС<span>.</span>ТРАЕКТОРИЯ</div>
+    <nav class="menu">
+      <a href="#about">О проекте</a>
+      <a href="#directions">Направления</a>
+      <a href="#roadmap">Мой путь</a>
+      <a href="#education">Вузы</a>
+    </nav>
+    <button class="login" onclick="showLogin()">Войти</button>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="hero-content">
+        <div class="tag">ОБРАЗОВАНИЕ · НАУКА · КАРЬЕРА</div>
+        <h1>Твой путь<br>в космическую<br><span>отрасль</span></h1>
+        <p>Единая платформа, которая помогает пройти путь от школьного урока до работы на предприятиях ракетно-космической отрасли.</p>
+        <button class="main-button" onclick="showLogin()">Начать свой путь →</button>
+        <div class="hero-note">ШКОЛА — КОЛЛЕДЖ — ВУЗ — ПРЕДПРИЯТИЕ</div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="section-label">КОСМИЧЕСКАЯ ГАЛЕРЕЯ</div>
+      <h2>Взгляд на отрасль</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://www.roscosmos.ru/media/img/foto/2018/wallpapers/0010.jpg" alt="Спутник на орбите">
+          <div class="gallery-caption">Спутник на орбите</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://www.roscosmos.ru/media/img/foto/2018/wallpapers/0002.jpg" alt="Запуск ракеты">
+          <div class="gallery-caption">Запуск ракеты</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://www.roscosmos.ru/media/gallery/big/40434/5610124306.jpg" alt="Земля из космоса">
+          <div class="gallery-caption">Земля из космоса</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://www.roscosmos.ru/media/gallery/big/36331/4524954263.jpg" alt="Рассвет на МКС">
+          <div class="gallery-caption">Рассвет на МКС</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="directions" id="directions">
+      <div class="section-label">ВОЗМОЖНОСТИ ПЛАТФОРМЫ</div>
+      <h2>Всё для твоего развития</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3>Обучение</h3>
+          <p>Космические уроки, курсы и образовательные программы.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">02</div>
+          <h3>Проекты</h3>
+          <p>Инженерные задания, конкурсы и научные разработки.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">03</div>
+          <h3>Наставники</h3>
+          <p>Общение со специалистами и помощь в развитии.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">04</div>
+          <h3>Карьера</h3>
+          <p>Практика, стажировки и вакансии предприятий.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="roadmap-section" id="roadmap">
+      <div class="section-label">ТВОЁ БУДУЩЕЕ В КОСМОСЕ</div>
+      <h2>Построй свою траекторию</h2>
+      <p class="roadmap-intro">Четыре этапа обучения и профессионального развития. Выбери этап, чтобы узнать, что тебя ждёт дальше.</p>
+
+      <div class="roadmap-line">
+        <button class="roadmap-step active" onclick="selectPathStep(0)">
+          <span>01</span><b>Школа</b><small>Интерес к космосу</small>
+        </button>
+        <button class="roadmap-step" onclick="selectPathStep(1)">
+          <span>02</span><b>Колледж</b><small>Первые навыки</small>
+        </button>
+        <button class="roadmap-step" onclick="selectPathStep(2)">
+          <span>03</span><b>Вуз</b><small>Профессиональная подготовка</small>
+        </button>
+        <button class="roadmap-step" onclick="selectPathStep(3)">
+          <span>04</span><b>Предприятие</b><small>Карьера в отрасли</small>
+        </button>
+      </div>
+
+      <div class="roadmap-detail" id="roadmapDetail">
+        <div class="section-label">ЭТАП 01</div>
+        <h3>Школьное образование</h3>
+        <p>Первое знакомство с ракетно-космической отраслью и выбор будущего направления.</p>
+        <ul>
+          <li>Космические уроки и профориентация</li>
+          <li>Углублённое изучение физики и математики</li>
+          <li>Участие в олимпиадах и конкурсах</li>
+          <li>Посещение экскурсий и встреч с инженерами</li>
+        </ul>
+        <strong>Результат: выбор направления дальнейшего обучения.</strong>
+      </div>
+    </section>
+
+    <section class="industry-section" id="industry">
+      <div class="section-label">РАКЕТНО-КОСМИЧЕСКАЯ ОТРАСЛЬ РОССИИ</div>
+      <h2>Создаём будущее вместе</h2>
+      <p class="industry-intro">Российская космическая отрасль объединяет предприятия, научные организации, инженеров, конструкторов и молодых специалистов, которые работают над развитием космических технологий.</p>
+
+      <div class="industry-facts">
+        <article class="industry-card">
+          <span>01</span>
+          <h3>Роскосмос</h3>
+          <p>Государственная корпорация по космической деятельности. Координирует развитие российской космической отрасли, космические программы и деятельность организаций корпорации.</p>
+          <a href="https://www.roscosmos.ru/" target="_blank" rel="noopener noreferrer">Официальный сайт →</a>
+        </article>
+        <article class="industry-card">
+          <span>02</span>
+          <h3>Ракетостроение</h3>
+          <p>Разработка, проектирование и производство ракет-носителей, двигательных установок и различных элементов ракетной техники.</p>
+        </article>
+        <article class="industry-card">
+          <span>03</span>
+          <h3>Космические аппараты</h3>
+          <p>Создание спутников, научных аппаратов и оборудования для исследования космоса и наблюдения за Землёй.</p>
+        </article>
+        <article class="industry-card">
+          <span>04</span>
+          <h3>Наука и исследования</h3>
+          <p>Изучение космического пространства, проведение экспериментов, развитие новых технологий и материалов.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="enterprises-section">
+      <div class="section-label">ПРЕДПРИЯТИЯ ОТРАСЛИ</div>
+      <h2>Где создают космическую технику</h2>
+      <div class="enterprise-list">
+        <article class="enterprise-card">
+          <h3>РКК «Энергия»</h3>
+          <p>Разработка пилотируемых космических систем, космических кораблей и орбитальных технологий.</p>
+          <a href="https://www.energia.ru/" target="_blank" rel="noopener noreferrer">Сайт предприятия →</a>
+        </article>
+        <article class="enterprise-card">
+          <h3>ГКНПЦ имени М. В. Хруничева</h3>
+          <p>Разработка и производство ракетно-космической техники, в том числе ракет-носителей семейства «Ангара».</p>
+          <a href="https://www.khrunichev.ru/" target="_blank" rel="noopener noreferrer">Сайт предприятия →</a>
+        </article>
+        <article class="enterprise-card">
+          <h3>НПО Энергомаш</h3>
+          <p>Разработка и производство жидкостных ракетных двигателей.</p>
+          <a href="https://engine.space/" target="_blank" rel="noopener noreferrer">Сайт предприятия →</a>
+        </article>
+        <article class="enterprise-card">
+          <h3>АО «ИСС имени академика М. Ф. Решетнёва»</h3>
+          <p>Создание спутниковых систем связи, навигации и космических аппаратов.</p>
+          <a href="https://www.iss-reshetnev.ru/" target="_blank" rel="noopener noreferrer">Сайт предприятия →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="professions-section">
+      <div class="section-label">ПРОФЕССИИ БУДУЩЕГО</div>
+      <h2>Кем можно стать?</h2>
+      <div class="profession-grid">
+        <div class="profession-card"><h3>Инженер-конструктор</h3><p>Проектирует детали, узлы и конструкции космической техники.</p></div>
+        <div class="profession-card"><h3>Инженер-технолог</h3><p>Разрабатывает технологические процессы производства.</p></div>
+        <div class="profession-card"><h3>Инженер по спутникам</h3><p>Участвует в разработке и эксплуатации космических аппаратов.</p></div>
+        <div class="profession-card"><h3>Инженер-программист</h3><p>Создаёт программное обеспечение для космических систем.</p></div>
+        <div class="profession-card"><h3>Инженер-испытатель</h3><p>Проводит испытания оборудования и проверяет его надёжность.</p></div>
+        <div class="profession-card"><h3>Инженер-материаловед</h3><p>Исследует материалы для работы в сложных условиях космоса.</p></div>
+      </div>
+    </section>
+
+    <section class="lessons-section" id="lessons">
+      <div class="section-heading">
+        <span class="section-label">ОБУЧЕНИЕ И ПРОФОРИЕНТАЦИЯ</span>
+        <h2>Космические уроки</h2>
+        <p>Узнавай о космосе от специалистов отрасли, знакомься с профессиями и открывай новые направления.</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-icon">🚀</div>
+          <h3>Как создают ракеты?</h3>
+          <p>Узнай, как проектируют, собирают и испытывают ракеты-носители.</p>
+          <span class="lesson-tag">Ракетостроение</span>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-icon">🛰️</div>
+          <h3>Жизнь на орбите</h3>
+          <p>Познакомься с работой космонавтов и устройством МКС.</p>
+          <span class="lesson-tag">Космонавтика</span>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-icon">🔭</div>
+          <h3>Спутники и исследования</h3>
+          <p>Разберись, как спутники помогают изучать Землю и космос.</p>
+          <span class="lesson-tag">Наука и технологии</span>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-icon">👩‍🚀</div>
+          <h3>Профессии космической отрасли</h3>
+          <p>Познакомься с инженерами, конструкторами, программистами и испытателями.</p>
+          <span class="lesson-tag">Профориентация</span>
+        </article>
+      </div>
+      <div class="lesson-info">
+        <h3>Космический урок</h3>
+        <p>Всероссийский образовательный формат, который помогает школьникам знакомиться с космической отраслью через интерактивные занятия, встречи с космонавтами, инженерами и учёными.</p>
+        <a href="https://www.roscosmos.ru/" target="_blank" rel="noopener noreferrer">Перейти на сайт Роскосмоса</a>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+      <div class="section-heading">
+        <span class="section-label">ТВОИ ИДЕИ МОГУТ СТАТЬ РЕАЛЬНОСТЬЮ</span>
+        <h2>Конкурсы и инженерные проекты</h2>
+        <p>Пробуй себя в инженерии, программировании и научных исследованиях. Создавай собственные проекты и открывай дорогу в космическую отрасль.</p>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-icon"></div>
+          <span class="project-category">Космические технологии</span>
+          <h3>Дежурный по планете</h3>
+          <p>Всероссийская космическая программа с конкурсами, технологическими заданиями и проектами для школьников и студентов.</p>
+          <a href="https://spacecontest.ru/" target="_blank" rel="noopener noreferrer">Подробнее о программе →</a>
+        </article>
+        <article class="project-card">
+          <div class="project-icon"></div>
+          <span class="project-category">Научные исследования</span>
+          <h3>КОСМОИДЕЯ</h3>
+          <p>Конкурс идей научных экспериментов для пилотируемых космических комплексов. Участники могут предложить собственную исследовательскую разработку.</p>
+          <a href="https://ikit.sfu-kras.ru/node/2103" target="_blank" rel="noopener noreferrer">Подробнее о конкурсе →</a>
+        </article>
+        <article class="project-card">
+          <div class="project-icon"></div>
+          <span class="project-category">Инженерия и технологии</span>
+          <h3>Национальная технологическая олимпиада</h3>
+          <p>Командные инженерные соревнования, в которых участники решают технологические задачи и создают собственные решения.</p>
+          <a href="https://ntcontest.ru/" target="_blank" rel="noopener noreferrer">Перейти на сайт →</a>
+        </article>
+      </div>
+      <div class="project-ideas">
+        <h3>Какие проекты можно создавать на платформе?</h3>
+        <div class="ideas-grid">
+          <div> Модель ракеты</div>
+          <div> Макет спутника</div>
+          <div> Программа для анализа данных</div>
+          <div> Исследование Земли по спутниковым снимкам</div>
+          <div> Роботизированная система</div>
+          <div> Научный космический эксперимент</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="education-catalog" id="education">
+      <div class="education-heading">
+        <span class="education-label">ТВОЁ ОБРАЗОВАНИЕ</span>
+        <h2>Выбери свой путь в космическую отрасль</h2>
+        <p>Знакомься с университетами, изучай направления подготовки и выбирай образовательную траекторию для будущей карьеры в ракетно-космической отрасли.</p>
+      </div>
+
+      <div class="education-grid">
+        <article class="education-card" onclick="openUniversity('mgu')">
+          <img src="https://fs.tonkosti.ru/sized/c800x800/48/e5/48e5ikv84eascgskcg04kcoww.jpg" alt="МГУ имени М.В. Ломоносова">
+          <div class="education-card-content">
+            <span class="education-type">МОСКВА · ВУЗ</span>
+            <h3>МГУ имени М.В. Ломоносова</h3>
+            <p>Физика, математика, астрономия и научные исследования космоса.</p>
+            <button type="button" class="education-open" onclick="event.stopPropagation(); openUniversity('mgu')">Подробнее о вузе →</button>
+          </div>
+        </article>
+
+        <article class="education-card" onclick="openUniversity('mospolytech')">
+          <img src="https://mospolytech.ru/upload/iblock/4ea/cf50bnrw10pzp41oq6kdixk7ksylr75y/IMG_6526_1_.jpg" alt="Московский политехнический университет">
+          <div class="education-card-content">
+            <span class="education-type">МОСКВА · ВУЗ</span>
+            <h3>Московский политехнический университет</h3>
+            <p>Машиностроение, робототехника, транспортные и цифровые технологии.</p>
+            <button type="button" class="education-open" onclick="event.stopPropagation(); openUniversity('mospolytech')">Подробнее о вузе →</button>
+          </div>
+        </article>
+
+        <article class="education-card" onclick="openUniversity('mipt')">
+          <img src="https://studyinrussia.ru/storage/images/university-gallery/110/photo/pQRpBB2hY2Xsl45cU2QvFq7XJQboti2rGu4fq9Fe_s1.webp" alt="Московский физико-технический институт">
+          <div class="education-card-content">
+            <span class="education-type">ДОЛГОПРУДНЫЙ · ВУЗ</span>
+            <h3>Московский физико-технический институт (МФТИ)</h3>
+            <p>Физика, аэрокосмические технологии, спутниковые системы и исследования.</p>
+            <button type="button" class="education-open" onclick="event.stopPropagation(); openUniversity('mipt')">Подробнее о вузе →</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="university-detail" class="university-detail"></div>
+    </section>
+  </main>
+
+  <footer>
+    КОСМОС. ТРАЕКТОРИЯ · ДЕМО-ВЕРСИЯ
+  </footer>
+
+  <div id="registerModal" class="register-modal">
+    <div class="register-box">
+      <button class="close-register" onclick="closeRegister()">×</button>
+      <h2>Создай свой профиль</h2>
+      <p>Начни свой путь в космическую отрасль!</p>
+      <form onsubmit="registerUser(event)">
+        <input type="text" name="firstName" placeholder="Имя" required>
+        <input type="text" name="lastName" placeholder="Фамилия" required>
+        <input type="email" name="email" placeholder="Электронная почта" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <select name="role" required>
+          <option value="">Кто ты?</option>
+          <option value="Школьник">Школьник</option>
+          <option value="Студент колледжа">Студент колледжа</option>
+          <option value="Студент вуза">Студент вуза</option>
+          <option value="Наставник">Наставник</option>
+          <option value="Представитель предприятия">Представитель предприятия</option>
+        </select>
+        <button type="submit">Зарегистрироваться</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
